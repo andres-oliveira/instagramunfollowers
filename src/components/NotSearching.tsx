@@ -10,9 +10,11 @@ interface NotSearchingProps {
   cachedScan?: { readonly results: readonly UserNode[]; readonly timestamp: number } | null;
   onLoadCached?: () => void;
   onLoadRequests?: (requests: readonly CancelRequest[]) => void;
+  lostFollowersCount: number;
+  onShowLostFollowers: () => void;
 }
 
-export const NotSearching = ({onScan, lang, cachedScan, onLoadCached, onLoadRequests}: NotSearchingProps) => (
+export const NotSearching = ({onScan, lang, cachedScan, onLoadCached, onLoadRequests, lostFollowersCount, onShowLostFollowers}: NotSearchingProps) => (
   <section className="launch-screen">
     <div className="launch-copy">
       <span className="eyebrow">{t(lang, "localAccountAudit")}</span>
@@ -29,6 +31,9 @@ export const NotSearching = ({onScan, lang, cachedScan, onLoadCached, onLoadRequ
             ⚡ {t(lang, "loadCachedScan", cachedScan.results.length)}
           </button>
         )}
+        <button type="button" className="load-cached-scan" onClick={onShowLostFollowers}>
+          {t(lang, "lostFollowersButton", lostFollowersCount)}
+        </button>
         <PendingRequestsDropzone lang={lang} onLoadRequests={onLoadRequests} />
         <span className="launch-note">{t(lang, "runsInBrowserOnly")}</span>
       </div>

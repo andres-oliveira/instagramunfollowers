@@ -332,6 +332,40 @@ export async function isStillFollowing(user: { readonly id: string; readonly use
   }
 }
 
+// Asks Instagram whether one account still follows the viewer: by id first, which
+// survives a username change, then by searching the viewer's followers list (e.g.
+// for deleted accounts, which have no friendship to show). Returns null if
+// Instagram did not give a usable answer.
+export async function isStillFollower(user: { readonly id: string; readonly username: string }, viewerId: string): Promise<boolean | null> {
+  try {
+    const response = await fetch(`https://www.instagram.com/api/v1/friendships/show/${encodeURIComponent(user.id)}/`, {
+      credentials: 'same-origin',
+      headers: instagramApiHeaders(),
+    });
+    rememberWwwClaim(response);
+    if (response.status === 429 || response.status === 401 || response.status === 403) {
+      return null;
+    }
+    const data = await response.json().catch(() => null);
+    if (response.ok && typeof data?.followed_by === 'boolean') {
+      return data.followed_by;
+    }
+    const url = `https://www.instagram.com/api/v1/friendships/${viewerId}/followers/?count=12&query=${encodeURIComponent(user.username)}&search_surface=follow_list_page`;
+    const page = await fetchFriendshipsPageFromUrl(url);
+    if (!Array.isArray(page.users)) {
+      return null;
+    }
+    const target = user.username.toLowerCase();
+    return page.users.some(u => {
+      const { ids, username } = extractUserIdentities(u);
+      return ids.includes(user.id) || username === target;
+    });
+  } catch (e) {
+    console.warn(`Could not check whether ${user.username} still follows:`, e);
+    return null;
+  }
+}
+
 // Unfollows the way instagram.com's own Unfollow button does (Oct 2026):
 // POST /api/v1/friendships/destroy/<id>/ with the same headers and form body
 // the web client sends. It only counts once Instagram confirms the follow is

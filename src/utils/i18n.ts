@@ -4,6 +4,22 @@ export const LANGUAGE_STORAGE_KEY = "iu_language";
 
 export const translations = {
   en: {
+    // Lost followers
+    lostFollowersButton: "Unfollowed you (%s)",
+    lostFollowersTitle: "Who unfollowed you",
+    lostFollowersNoBaseline: "Run a scan to save your current followers. From the next scan on, whoever is gone will show up here. Instagram does not provide past unfollows.",
+    lostFollowersLastCheck: "Last check: %s. %s followers saved.",
+    lostFollowersPending: "%s more missing accounts could not be confirmed yet. They will be checked in the next scan.",
+    lostFollowersEmpty: "Nobody has unfollowed you since the first saved scan.",
+    lostFollowersDetected: "Detected %s",
+    lostFollowersNote: "It may also be an account that was deleted, deactivated, or blocked you, or a follower you removed.",
+    lostFollowersClear: "Clear list",
+    lostFollowersClearConfirm: "Clear the list of people who unfollowed you? Your saved followers are kept.",
+    lostFollowersClose: "Close",
+    checkingLostFollowers: "Confirming who unfollowed you: %s of %s",
+    scanCompletedLostFollowers: "Scan completed! New people who unfollowed you: %s",
+    lostFollowersNotSaved: "Scan completed, but the browser had no room to save your followers list.",
+
     // Launch Screen
     localAccountAudit: "Local account audit",
     launchTitle: "Find the follows that do not follow back.",
@@ -240,6 +256,22 @@ export const translations = {
     crWhitelistTip: "Export your whitelist to save it as a backup. You can import it later to restore your protected accounts.",
   },
   es: {
+    // Lost followers
+    lostFollowersButton: "Te dejaron de seguir (%s)",
+    lostFollowersTitle: "Quién te ha dejado de seguir",
+    lostFollowersNoBaseline: "Haz un escaneo para guardar tus seguidores actuales. A partir del siguiente, aquí aparecerá quien ya no esté. Instagram no ofrece las bajas anteriores.",
+    lostFollowersLastCheck: "Última comprobación: %s. %s seguidores guardados.",
+    lostFollowersPending: "Faltan por confirmar %s cuentas más. Se comprobarán en el próximo escaneo.",
+    lostFollowersEmpty: "Nadie te ha dejado de seguir desde el primer escaneo guardado.",
+    lostFollowersDetected: "Detectado el %s",
+    lostFollowersNote: "También puede ser una cuenta eliminada, desactivada o que te bloqueó, o un seguidor que tú quitaste.",
+    lostFollowersClear: "Vaciar lista",
+    lostFollowersClearConfirm: "¿Vaciar la lista de quienes te dejaron de seguir? Tus seguidores guardados se conservan.",
+    lostFollowersClose: "Cerrar",
+    checkingLostFollowers: "Confirmando quién te dejó de seguir: %s de %s",
+    scanCompletedLostFollowers: "¡Escaneo completado! Nuevas personas que te dejaron de seguir: %s",
+    lostFollowersNotSaved: "Escaneo completado, pero el navegador no tenía espacio para guardar tu lista de seguidores.",
+
     // Launch Screen
     localAccountAudit: "Auditoría local de cuenta",
     launchTitle: "Encuentra a quienes sigues pero no te siguen de vuelta.",
@@ -476,6 +508,22 @@ export const translations = {
     crWhitelistTip: "Exporta tu lista blanca para guardarla como copia de seguridad. Puedes importarla después para restaurar tus cuentas protegidas.",
   },
   tr: {
+    // Lost followers
+    lostFollowersButton: "Takibi bırakanlar (%s)",
+    lostFollowersTitle: "Seni takipten çıkanlar",
+    lostFollowersNoBaseline: "Mevcut takipçilerini kaydetmek için bir tarama yap. Sonraki taramadan itibaren ayrılanlar burada görünür. Instagram geçmiş takipten çıkmaları sunmaz.",
+    lostFollowersLastCheck: "Son kontrol: %s. %s takipçi kaydedildi.",
+    lostFollowersPending: "%s eksik hesap henüz doğrulanamadı. Bir sonraki taramada kontrol edilecek.",
+    lostFollowersEmpty: "Kaydedilen ilk taramadan beri kimse seni takipten çıkmadı.",
+    lostFollowersDetected: "Tespit: %s",
+    lostFollowersNote: "Hesap silinmiş, devre dışı bırakılmış, seni engellemiş ya da senin kaldırdığın bir takipçi de olabilir.",
+    lostFollowersClear: "Listeyi temizle",
+    lostFollowersClearConfirm: "Seni takipten çıkanların listesi temizlensin mi? Kayıtlı takipçilerin korunur.",
+    lostFollowersClose: "Kapat",
+    checkingLostFollowers: "Seni takipten çıkanlar doğrulanıyor: %s / %s",
+    scanCompletedLostFollowers: "Tarama tamamlandı! Seni takipten yeni çıkanlar: %s",
+    lostFollowersNotSaved: "Tarama tamamlandı, ancak tarayıcıda takipçi listeni kaydedecek yer yoktu.",
+
     // Launch Screen
     localAccountAudit: "Yerel hesap denetimi",
     launchTitle: "Geri takip etmeyenleri bulun.",

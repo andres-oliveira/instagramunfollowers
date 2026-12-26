@@ -47,6 +47,13 @@ After updating the repository, run `npm run build-extension` again and reload th
 12. ⚙️ **Customize script timings and language** via the "Settings" button:
     <br/><img src="./assets/settings.png" alt="Settings screen" />
 
+## 👋 See Who Unfollowed You
+
+1. Run a scan. It saves your current followers in this browser
+2. Run another scan later. Whoever is gone is confirmed with Instagram and listed under **Unfollowed you**, on the start screen and next to the result tabs
+
+Instagram does not provide past unfollows, so only those after your first saved scan can be detected. Each browser keeps its own list. A deleted, deactivated or blocking account, or a follower you removed, is also listed. Up to 20 accounts are confirmed per scan; the rest wait for the next one.
+
 ## 📭 Manage Pending Follow Requests
 
 1. Export `pending_follow_requests.json` from your Instagram data export (`connections/followers_and_following`)

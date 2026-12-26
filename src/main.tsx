@@ -19,6 +19,7 @@ import {
   FOLLOWING_PAGE_SAFETY_LIMIT,
   CHECKS_BEFORE_LONG_SLEEP,
   INSTAGRAM_HOSTNAME,
+  MAX_LOST_FOLLOWER_CHECKS,
   RATE_LIMIT_COOLDOWN_SECONDS,
 } from "./constants/constants";
 import {
@@ -33,6 +34,7 @@ import {
   getCurrentPageUnfollowers,
   getUsersForDisplay,
   InstagramApiError,
+  isStillFollower,
   isUserInFollowerIndex,
   RawFriendshipUser,
   rawFriendshipUserToUserNode,
@@ -46,6 +48,9 @@ import { Toolbar } from "./components/Toolbar";
 import { Unfollowing } from "./components/Unfollowing";
 import { Timings } from "./model/timings";
 import { getBlockedUntil, loadCachedScanResults, loadTimings, loadWhitelist, saveCachedScanResults, saveTimings, saveWhitelist, setBlockedUntil } from "./utils/whitelist-manager";
+import { findMissingFollowers, loadFollowerHistory, saveFollowerHistory, updateFollowerHistory } from "./utils/follower-history";
+import { StoredFollower } from "./model/follower-history";
+import { LostFollowers } from "./components/LostFollowers";
 import { getInitialLanguage, Language, saveLanguage, t } from "./utils/i18n";
 
 const LOCAL_PREVIEW_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
@@ -147,6 +152,26 @@ function App() {
   const [cachedScan, setCachedScan] = useState<{ readonly results: readonly UserNode[]; readonly timestamp: number } | null>(() =>
     loadCachedScanResults(),
   );
+
+  const [followerHistory, setFollowerHistory] = useState(() => loadFollowerHistory());
+  const [showLostFollowers, setShowLostFollowers] = useState(false);
+
+  const openLostFollowers = () => {
+    // Re-read for the same reason as onLoadCached: the account may have changed.
+    setFollowerHistory(loadFollowerHistory());
+    setShowLostFollowers(true);
+  };
+
+  const clearLostFollowers = () => {
+    const history = loadFollowerHistory();
+    if (history === null) {
+      return;
+    }
+    const cleared = { ...history, lost: [] };
+    if (saveFollowerHistory(cleared)) {
+      setFollowerHistory(cleared);
+    }
+  };
 
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
 
@@ -588,11 +613,13 @@ function App() {
       // Phase 1: Retrieve and index all of the viewer's followers.
       // We dual-index by ID and normalized lowercase username to guarantee zero false positives.
       const followerIndex = createFollowerIndex();
+      const followersList: StoredFollower[] = [];
       let followersCount = 0;
 
       const indexFollowersPage = async (pageUsers: readonly RawFriendshipUser[]): Promise<boolean> => {
         for (const user of pageUsers) {
           addFollowerToIndex(followerIndex, user);
+          followersList.push([String(user.pk_id ?? user.pk), user.username, user.full_name ?? ""]);
           followersCount++;
         }
 
@@ -637,6 +664,34 @@ function App() {
         });
         return;
       }
+
+      // Compare with the followers of the previous scan and confirm who left.
+      const previousHistory = loadFollowerHistory(viewerId);
+      const missingFollowers = findMissingFollowers(previousHistory, followerIndex);
+      const stillFollowing: Record<string, boolean | undefined> = {};
+      const followersToCheck = missingFollowers.slice(0, MAX_LOST_FOLLOWER_CHECKS);
+      for (let i = 0; i < followersToCheck.length; i++) {
+        await paceRequest();
+        checkScanAccount();
+        setToast({
+          show: true,
+          text: t(langRef.current, "checkingLostFollowers", i + 1, followersToCheck.length),
+        });
+        const [id, username] = followersToCheck[i];
+        const answer = await isStillFollower({ id, username }, viewerId);
+        if (answer === null) {
+          // Probably throttled: leave the rest for the next scan.
+          break;
+        }
+        stillFollowing[id] = answer;
+      }
+      checkScanAccount();
+      const updatedHistory = updateFollowerHistory(previousHistory, followersList, missingFollowers, stillFollowing, Date.now());
+      const historySaved = saveFollowerHistory(updatedHistory, viewerId);
+      if (historySaved) {
+        setFollowerHistory(updatedHistory);
+      }
+      const newlyLostCount = missingFollowers.filter(([id]) => stillFollowing[id] === false).length;
 
       // Mark Phase 1 complete at 50%
       setState(prevState =>
@@ -727,7 +782,11 @@ function App() {
       setToast({
         show: true,
         text: scanIsComplete
-          ? t(langRef.current, "scanCompleted")
+          ? !historySaved
+            ? t(langRef.current, "lostFollowersNotSaved")
+            : newlyLostCount > 0
+              ? t(langRef.current, "scanCompletedLostFollowers", newlyLostCount)
+              : t(langRef.current, "scanCompleted")
           : t(langRef.current, "partialScanInterrupted", checkedCount),
       });
     };
@@ -861,7 +920,7 @@ function App() {
   let markup: React.JSX.Element;
   switch (state.status) {
     case "initial":
-      markup = <NotSearching onScan={onScan} lang={lang} cachedScan={cachedScan} onLoadCached={onLoadCached} onLoadRequests={onLoadRequests}></NotSearching>;
+      markup = <NotSearching onScan={onScan} lang={lang} cachedScan={cachedScan} onLoadCached={onLoadCached} onLoadRequests={onLoadRequests} lostFollowersCount={followerHistory?.lost.length ?? 0} onShowLostFollowers={openLostFollowers}></NotSearching>;
       break;
 
     case "scanning": {
@@ -875,6 +934,8 @@ function App() {
         UserCheckIcon={UserCheckIcon}
         UserUncheckIcon={UserUncheckIcon}
         lang={lang}
+        lostFollowersCount={followerHistory?.lost.length ?? 0}
+        onShowLostFollowers={openLostFollowers}
       ></Searching>;
       break;
     }
@@ -915,6 +976,15 @@ function App() {
         ></Toolbar>
 
         {markup}
+
+        {showLostFollowers && (
+          <LostFollowers
+            history={followerHistory}
+            onClear={clearLostFollowers}
+            onClose={() => setShowLostFollowers(false)}
+            lang={lang}
+          />
+        )}
 
         {toast.show && <Toast show={toast.show} message={toast.text} onClose={() => setToast({ show: false })} />}
       </section>

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Instagram Unfollowers
 // @description  Adds a button to instagram.com that opens Instagram Unfollowers on your own session.
-// @version      1.0.0
+// @version      1.1.0
 // @match        https://www.instagram.com/*
 // @run-at       document-end
 // @inject-into  auto

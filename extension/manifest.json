@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Instagram Unfollowers",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Opens Instagram Unfollowers on your own Instagram session with one click.",
   "minimum_chrome_version": "102",
   "permissions": ["scripting", "storage"],

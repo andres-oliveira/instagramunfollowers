@@ -33,6 +33,10 @@ export const WHITELISTED_RESULTS_STORAGE_KEY = "iu_whitelisted-results";
 export const TIMINGS_STORAGE_KEY = "iu_timings";
 export const LAST_SCAN_RESULTS_STORAGE_KEY = "iu_last-scan-results";
 export const LAST_SCAN_TIMESTAMP_STORAGE_KEY = "iu_last-scan-time";
+// Followers seen in the last complete scan and the ones lost since (per account).
+export const FOLLOWER_HISTORY_STORAGE_KEY = "iu_follower-history";
+// Each missing follower costs a request to confirm; the rest wait for the next scan.
+export const MAX_LOST_FOLLOWER_CHECKS = 20;
 // Persisted across reloads: starting a scan/unfollow before this is refused.
 export const BLOCKED_UNTIL_STORAGE_KEY = "iu_blocked_until";
 export const BLOCKED_COOLDOWN_MS = 10 * 60 * 1000;

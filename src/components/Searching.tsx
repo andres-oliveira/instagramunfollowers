@@ -16,6 +16,8 @@ export interface SearchingProps {
   UserCheckIcon: React.FC;
   UserUncheckIcon: React.FC;
   lang: Language;
+  lostFollowersCount: number;
+  onShowLostFollowers: () => void;
 }
 
 export const Searching = ({
@@ -28,6 +30,8 @@ export const Searching = ({
   UserCheckIcon,
   UserUncheckIcon,
   lang,
+  lostFollowersCount,
+  onShowLostFollowers,
 }: SearchingProps) => {
   if (state.status !== "scanning") {
     return null;
@@ -320,6 +324,9 @@ export const Searching = ({
             }}
           >
             {t(lang, "whitelistedTab")}
+          </button>
+          <button type="button" className="tab" onClick={onShowLostFollowers}>
+            {t(lang, "lostFollowersButton", lostFollowersCount)}
           </button>
         </nav>
         {getCurrentPageUnfollowers(usersForDisplay, state.page).map(user => {
