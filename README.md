@@ -58,6 +58,21 @@ After updating the repository, run `npm run build-extension` again and reload th
 
 ## 📱 Mobile Usage
 
+### iPhone / iPad (Safari)
+
+Needs iOS 15.1 or later and the free, open-source [Userscripts](https://apps.apple.com/us/app/userscripts/id1463298887) app.
+
+1. Run `npm install` and `npm run build-userscript` on a computer, and send `dist/instagram-unfollowers.user.js` to the iPhone
+2. Open the Userscripts app once, then save the file into its scripts folder with the Files app (keep the `.user.js` ending)
+3. Turn on Userscripts in Settings > Apps > Safari > Extensions (Settings > Safari > Extensions before iOS 18) and allow it on `instagram.com`
+4. In Safari, type `www.instagram.com` in the address bar and log in. Following a link may open the Instagram app instead
+5. Open the Userscripts popup once from Safari's address bar menu so it finds the new file, and reload the page
+6. Tap the **Unfollowers** button that appears on the page
+
+Keep Safari open and the screen on during a scan or an unfollow queue: iOS pauses pages in the background.
+
+### Android
+
 For Android users who want to use it on mobile:
 1. Download the latest version of [Eruda Android Browser](https://github.com/liriliri/eruda-android/releases/)
 2. Open Instagram web through the Eruda browser
@@ -85,6 +100,7 @@ For Android users who want to use it on mobile:
 - Install dependencies: `npm install`
 - Build: `npm run build`
 - Build the browser extension: `npm run build-extension` (output in `dist/extension`)
+- Build the iPhone userscript: `npm run build-userscript` (output in `dist/instagram-unfollowers.user.js`)
 - Dev server with live reload: `npm run build-dev`
 - Do not edit `public/index.html` manually: it is regenerated automatically by GitHub Actions, and PRs that modify it are rejected.
 

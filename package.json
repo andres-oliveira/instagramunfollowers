@@ -5,7 +5,8 @@
     "build-prod": "npm run build && webpack serve --mode production",
     "update-index": "node scripts/update-index.js public/index.html dist/dist.js",
     "build": "npm run webpack-build && npm run update-index",
-    "build-extension": "npm run webpack-build && node scripts/build-extension.js"
+    "build-extension": "npm run webpack-build && node scripts/build-extension.js",
+    "build-userscript": "npm run webpack-build && node scripts/build-userscript.js"
   },
   "babel": {
     "plugins": [

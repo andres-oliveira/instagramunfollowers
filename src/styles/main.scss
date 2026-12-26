@@ -1928,6 +1928,7 @@ html .iu button.load-cached-scan:hover {
     }
 
     html .iu .app-header-content {
+        height: auto;
         gap: 0.55rem;
     }
 
@@ -1986,7 +1987,17 @@ html .iu button.load-cached-scan:hover {
         padding: 0.75rem;
     }
 
-    .iu .tabs-container .tab {
+    // iOS Safari zooms the page when focusing a field smaller than 16px.
+    html .iu .app-header .search-bar {
+        flex: 1 1 100%;
+        font-size: 16px;
+    }
+
+    .iu .toolbar-search {
+        flex-wrap: wrap;
+    }
+
+    html .iu .tabs-container .tab {
         font-size: 0.78rem;
         padding: 0.65rem 0.7rem;
     }
@@ -2003,7 +2014,7 @@ html .iu button.load-cached-scan:hover {
         overflow-x: hidden;
     }
 
-    .iu .results-container .result-item .avatar-container .avatar {
+    html .iu .results-container .result-item .avatar-container .avatar {
         width: 3.5rem;
         height: 3.5rem;
     }
