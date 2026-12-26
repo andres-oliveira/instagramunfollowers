@@ -8,6 +8,19 @@ A nifty tool that lets you see who doesn't follow you back on Instagram.
 
 > ⚡ **Live Streaming & Fast Cache:** Accounts now appear dynamically on screen in real time as batches are fetched from Instagram. In addition, completed scans are cached locally so you can reload your audit instantly (0ms) without making unnecessary API calls!
 
+## 🧩 One-Click Access (Browser Extension)
+
+Opens the tool directly on your Instagram account, without the developer console. Works in Chrome, Edge, Brave and other Chromium desktop browsers.
+
+1. Clone this repository and run `npm install` and `npm run build-extension`
+2. Open `chrome://extensions` and turn on **Developer mode**
+3. Click **Load unpacked** and choose the `dist/extension` folder
+4. Click the extension icon. It opens Instagram and starts the tool on the account you are logged in to
+
+If you are not logged in, log in on Instagram's own page and the tool starts afterwards (if it doesn't, click the icon again). The extension uses the session already open in your browser: it never asks for, reads or stores your password, and it only has access to `www.instagram.com`.
+
+After updating the repository, run `npm run build-extension` again and reload the extension.
+
 ## 🖥️ Desktop Usage
 
 1. Copy the code from: [InstagramUnfollowers Tool](https://davidarroyo1234.github.io/InstagramUnfollowers/)
@@ -71,6 +84,7 @@ For Android users who want to use it on mobile:
 - Node version: Node 16+ / Node 18+ / Node 20+
 - Install dependencies: `npm install`
 - Build: `npm run build`
+- Build the browser extension: `npm run build-extension` (output in `dist/extension`)
 - Dev server with live reload: `npm run build-dev`
 - Do not edit `public/index.html` manually: it is regenerated automatically by GitHub Actions, and PRs that modify it are rejected.
 
